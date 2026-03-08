@@ -38,9 +38,11 @@ const RegisterPage = () => {
 
     setLoading(true);
     const result = await register(formData.name, formData.email, formData.password);
+    console.log('Registration result:', result);
     setLoading(false);
 
     if (result.success) {
+      console.log('Registration successful, navigating to /select-role');
       // After registration, redirect to role selection
       navigate('/select-role');
     } else {
