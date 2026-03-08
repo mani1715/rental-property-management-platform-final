@@ -234,6 +234,20 @@ export const Navbar = () => {
                 </Link>
               </>
             )}
+            {!isAuthenticated && (
+              <div className="space-y-2 pt-2 border-t border-white/10">
+                <Link to="/login" onClick={() => setMobileMenuOpen(false)} className="block">
+                  <Button variant="ghost" className="w-full justify-start text-white hover:bg-white/10">
+                    Login
+                  </Button>
+                </Link>
+                <Link to="/register" onClick={() => setMobileMenuOpen(false)} className="block">
+                  <Button className="w-full bg-secondary hover:bg-secondary/90 text-white font-semibold rounded-xl">
+                    Sign Up
+                  </Button>
+                </Link>
+              </div>
+            )}
           </div>
         )}
       </div>
