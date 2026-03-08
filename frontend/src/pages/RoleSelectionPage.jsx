@@ -10,9 +10,12 @@ const RoleSelectionPage = () => {
   const { selectRole, user, isAuthenticated, loading: authLoading } = useAuth();
   const navigate = useNavigate();
 
+  console.log('RoleSelectionPage - authLoading:', authLoading, 'isAuthenticated:', isAuthenticated, 'user:', user);
+
   // Redirect to login if not authenticated (after auth loading is complete)
   useEffect(() => {
     if (!authLoading && !isAuthenticated) {
+      console.log('Not authenticated, redirecting to login');
       navigate('/login', { replace: true });
     }
   }, [isAuthenticated, authLoading, navigate]);
@@ -20,6 +23,7 @@ const RoleSelectionPage = () => {
   // If user already has a role, redirect to appropriate page
   useEffect(() => {
     if (!authLoading && user?.role) {
+      console.log('User already has role:', user.role, 'redirecting...');
       if (user.role === 'OWNER') {
         navigate('/owner/dashboard', { replace: true });
       } else if (user.role === 'CUSTOMER') {
