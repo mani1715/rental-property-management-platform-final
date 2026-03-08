@@ -10,19 +10,24 @@ export const wishlistAPI = {
   },
 
   // Add to wishlist
-  addToWishlist: async (propertyId) => {
-    const response = await axios.post(`${API_URL}/api/wishlist/${propertyId}`);
+  addToWishlist: async (listingId) => {
+    const response = await axios.post(`${API_URL}/api/wishlist`, {
+      listingId: listingId
+    });
     return response.data;
   },
 
   // Remove from wishlist
-  removeFromWishlist: async (propertyId) => {
-    const response = await axios.delete(`${API_URL}/api/wishlist/${propertyId}`);
+  removeFromWishlist: async (listingId) => {
+    const response = await axios.delete(`${API_URL}/api/wishlist/${listingId}`);
     return response.data;
   },
 
   // Check if property is in wishlist (client-side helper)
   isInWishlist: (wishlist, propertyId) => {
-    return wishlist.some(item => item.property._id === propertyId || item.property === propertyId);
+    if (!wishlist || !Array.isArray(wishlist)) {
+      return false;
+    }
+    return wishlist.some(item => item.listingId === propertyId || item.listing?._id === propertyId);
   }
 };
