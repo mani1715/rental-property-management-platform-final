@@ -16,6 +16,7 @@ import HowItWorksPage from "@/pages/HowItWorksPage";
 import LoginPage from "@/pages/LoginPage";
 import RegisterPage from "@/pages/RegisterPage";
 import RoleSelectionPage from "@/pages/RoleSelectionPage";
+import UserProfilePage from "@/pages/UserProfilePage";
 import OwnerDashboard from "@/pages/OwnerDashboard";
 import OwnerProfilePage from "@/pages/OwnerProfilePage";
 import AddListingPageNew from "@/pages/AddListingPageNew";
