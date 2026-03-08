@@ -795,6 +795,56 @@ async def get_bookings(current_user: dict = Depends(get_current_user)):
     return {"success": True, "bookings": bookings}
 
 
+@app.post("/api/bookings")
+async def create_booking(request: BookingCreate, current_user: dict = Depends(get_current_user)):
+    # Get listing details
+    listing = await db.listings.find_one({"_id": ObjectId(request.listingId)})
+    if not listing:
+        raise HTTPException(status_code=404, detail="Listing not found")
+    
+    # Check if user is owner of the listing
+    if str(listing["ownerId"]) == current_user["id"]:
+        raise HTTPException(status_code=400, detail="Cannot book your own property")
+    
+    # Check if booking already exists
+    existing = await db.bookings.find_one({
+        "customerId": current_user["id"],
+        "listingId": request.listingId,
+        "status": {"$in": ["pending", "confirmed"]}
+    })
+    
+    if existing:
+        raise HTTPException(status_code=400, detail="You already have a booking request for this property")
+    
+    # Create booking
+    booking_doc = {
+        "customerId": current_user["id"],
+        "customerName": current_user["name"],
+        "customerEmail": current_user["email"],
+        "listingId": request.listingId,
+        "ownerId": str(listing["ownerId"]),
+        "message": request.message,
+        "status": "pending",
+        "createdAt": datetime.now(timezone.utc),
+        "updatedAt": datetime.now(timezone.utc)
+    }
+    
+    result = await db.bookings.insert_one(booking_doc)
+    booking_doc["id"] = str(result.inserted_id)
+    
+    # Remove _id for JSON serialization
+    if "_id" in booking_doc:
+        del booking_doc["_id"]
+    
+    # Convert datetime to string
+    if "createdAt" in booking_doc:
+        booking_doc["createdAt"] = booking_doc["createdAt"].isoformat()
+    if "updatedAt" in booking_doc:
+        booking_doc["updatedAt"] = booking_doc["updatedAt"].isoformat()
+    
+    return {"success": True, "message": "Booking request sent successfully", "booking": booking_doc}
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8001)
