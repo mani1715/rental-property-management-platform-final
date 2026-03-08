@@ -203,10 +203,10 @@ const ChatModal = ({ isOpen, onClose, conversation, ownerId, listingId }) => {
             </div>
           ) : (
             messages.map((message) => {
-              const isOwn = message.senderId._id === user._id;
+              const isOwn = message.senderId === user._id || message.senderId?._id === user._id;
               return (
                 <div
-                  key={message._id}
+                  key={message._id || message.id}
                   className={`flex ${isOwn ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
@@ -216,7 +216,7 @@ const ChatModal = ({ isOpen, onClose, conversation, ownerId, listingId }) => {
                         : 'bg-white border border-gray-200'
                     }`}
                   >
-                    <p className="text-sm">{message.messageText}</p>
+                    <p className="text-sm">{message.content || message.messageText}</p>
                     <p
                       className={`text-xs mt-1 ${
                         isOwn ? 'text-blue-100' : 'text-gray-500'
