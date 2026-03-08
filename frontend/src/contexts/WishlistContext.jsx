@@ -66,6 +66,9 @@ export const WishlistProvider = ({ children }) => {
   };
 
   const isInWishlist = (propertyId) => {
+    if (!wishlist || !Array.isArray(wishlist)) {
+      return false;
+    }
     return wishlist.some(item => 
       item.property?._id === propertyId || 
       item.property === propertyId
