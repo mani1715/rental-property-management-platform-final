@@ -139,20 +139,29 @@ export default function ListingDetailPage() {
   const handleRequestBooking = async () => {
     if (!listing || bookingLoading) return;
     
+    if (!isAuthenticated) {
+      alert('Please login to request a booking');
+      navigate('/login');
+      return;
+    }
+    
     setBookingLoading(true);
     try {
       const response = await axios.post(
-        `${API_URL}/api/bookings/${listing._id}`,
-        {},
+        `${API_URL}/api/bookings`,
+        { listingId: listing._id || listing.id },
         { headers: { Authorization: `Bearer ${token}` } }
       );
       
       if (response.data.success) {
-        alert('Booking request sent successfully!');
+        alert('Booking request sent successfully! The owner will contact you soon.');
       }
     } catch (error) {
       console.error('Booking request error:', error);
-      alert(error.response?.data?.message || 'Failed to send booking request');
+      const errorMsg = error.response?.data?.detail || 
+                       error.response?.data?.message || 
+                       'Failed to send booking request';
+      alert(errorMsg);
     } finally {
       setBookingLoading(false);
     }
