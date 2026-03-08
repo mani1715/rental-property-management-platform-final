@@ -19,14 +19,18 @@ const LoginPage = () => {
     setLoading(true);
 
     const result = await login(email, password);
+    console.log('Login result:', result);
     setLoading(false);
 
     if (result.success) {
+      console.log('Login successful, requiresRoleSelection:', result.requiresRoleSelection);
       if (result.requiresRoleSelection) {
+        console.log('Navigating to /select-role');
         navigate('/select-role');
       } else {
         // User already has a role - redirect based on role
         const userData = result.user;
+        console.log('User has role:', userData.role);
         if (userData.role === 'OWNER') {
           navigate('/owner/dashboard');
         } else if (userData.role === 'CUSTOMER') {
