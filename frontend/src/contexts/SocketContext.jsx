@@ -18,7 +18,12 @@ export const SocketProvider = ({ children }) => {
   const { user, token } = useAuth();
 
   useEffect(() => {
-    if (token && user) {
+    // Socket.IO is currently disabled - backend doesn't support WebSocket
+    // This prevents 404 errors in the console
+    // To enable: set ENABLE_SOCKET_IO=true and configure backend
+    const enableSocketIO = process.env.REACT_APP_ENABLE_SOCKET_IO === 'true';
+    
+    if (enableSocketIO && token && user) {
       const backendUrl = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
       
       const newSocket = io(backendUrl, {
@@ -50,7 +55,7 @@ export const SocketProvider = ({ children }) => {
         newSocket.close();
       };
     } else {
-      // If no user/token, disconnect socket
+      // If no user/token or socket disabled, disconnect socket
       if (socket) {
         socket.close();
         setSocket(null);
