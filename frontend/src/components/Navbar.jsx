@@ -190,13 +190,13 @@ export const Navbar = () => {
                 </button>
               </div>
             </form>
-            <Link to="/listings" onClick={() => setMobileMenuOpen(false)} className="block">
-              <Button variant="ghost" className="w-full justify-start text-white hover:bg-white/10" data-testid="navbar-mobile-listings-link">
-                Browse
-              </Button>
-            </Link>
-            {isAuthenticated && (
+            {isAuthenticated && user?.role && (
               <>
+                <Link to="/listings" onClick={() => setMobileMenuOpen(false)} className="block">
+                  <Button variant="ghost" className="w-full justify-start text-white hover:bg-white/10" data-testid="navbar-mobile-listings-link">
+                    Browse
+                  </Button>
+                </Link>
                 <Link to="/favorites" onClick={() => setMobileMenuOpen(false)} className="block">
                   <Button variant="ghost" className="w-full justify-start text-white hover:bg-white/10" data-testid="navbar-mobile-favorites-link">
                     <Heart className="h-5 w-5 mr-2" />
