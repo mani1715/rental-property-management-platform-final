@@ -86,13 +86,14 @@ const ChatModal = ({ isOpen, onClose, conversation, ownerId, listingId }) => {
     try {
       setLoading(true);
       const response = await axios.get(
-        `${process.env.REACT_APP_BACKEND_URL}/api/conversations/${currentConversation._id}/messages`,
+        `${process.env.REACT_APP_BACKEND_URL}/api/messages/${currentConversation._id || currentConversation.id}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
-      setMessages(response.data.messages);
+      setMessages(response.data.messages || []);
       markAsRead();
     } catch (error) {
       console.error('Error loading messages:', error);
+      setMessages([]);
     } finally {
       setLoading(false);
     }
