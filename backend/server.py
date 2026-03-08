@@ -181,6 +181,11 @@ class AIDescriptionRequest(BaseModel):
     facilities: str = "Basic amenities"
 
 
+class BookingCreate(BaseModel):
+    listingId: str
+    message: str = ""
+
+
 class OwnerProfileCreate(BaseModel):
     bio: Optional[str] = ""
     phone: Optional[str] = ""
