@@ -74,8 +74,9 @@ export const WishlistProvider = ({ children }) => {
       return false;
     }
     return wishlist.some(item => 
-      item.property?._id === propertyId || 
-      item.property === propertyId
+      item.listingId === propertyId || 
+      item.listing?._id === propertyId ||
+      item.listing?.id === propertyId
     );
   };
 
