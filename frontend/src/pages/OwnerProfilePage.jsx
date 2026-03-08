@@ -6,8 +6,10 @@ const API_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
 
 const OwnerProfilePage = () => {
   const [formData, setFormData] = useState({
-    contactNumber: '',
-    description: ''
+    phone: '',
+    bio: '',
+    address: '',
+    businessName: ''
   });
   const [loading, setLoading] = useState(false);
   const [fetchLoading, setFetchLoading] = useState(true);
@@ -24,8 +26,10 @@ const OwnerProfilePage = () => {
       const response = await axios.get(`${API_URL}/api/owner/profile`);
       if (response.data.success) {
         setFormData({
-          contactNumber: response.data.profile.contactNumber || '',
-          description: response.data.profile.description || ''
+          phone: response.data.profile.phone || '',
+          bio: response.data.profile.bio || '',
+          address: response.data.profile.address || '',
+          businessName: response.data.profile.businessName || ''
         });
       }
     } catch (error) {
