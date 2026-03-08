@@ -38,20 +38,15 @@ function App() {
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/how-it-works" element={<HowItWorksPage />} />
                 
-                {/* Protected Routes - Require Login */}
+                {/* Role Selection - Requires Auth but No Role */}
+                <Route path="/select-role" element={<RoleSelectionPage />} />
+                
+                {/* Protected Routes - Require Login and Role */}
                 <Route
                   path="/listings"
                   element={
                     <ProtectedRoute>
                       <ListingsPage />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/select-role"
-                  element={
-                    <ProtectedRoute>
-                      <RoleSelectionPage />
                     </ProtectedRoute>
                   }
                 />
