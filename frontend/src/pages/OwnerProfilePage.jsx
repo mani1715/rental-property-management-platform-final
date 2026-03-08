@@ -63,7 +63,11 @@ const OwnerProfilePage = () => {
         }, 1500);
       }
     } catch (error) {
-      setError(error.response?.data?.message || 'Failed to save profile');
+      console.error('Profile save error:', error);
+      const errorMessage = error.response?.data?.detail || 
+                          error.response?.data?.message || 
+                          'Failed to save profile. Please try again.';
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }
