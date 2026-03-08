@@ -455,8 +455,18 @@ async def create_owner_profile(request: OwnerProfileCreate, current_user: dict =
         profile_doc["id"] = str(existing["_id"])
     else:
         profile_doc["createdAt"] = datetime.now(timezone.utc)
-        result = await db.owner_profiles.insert_one(profile_doc)
+        result = await db.owner_profiles.insert_one(profile_doc.copy())
         profile_doc["id"] = str(result.inserted_id)
+    
+    # Remove _id if it exists (from insert_one)
+    if "_id" in profile_doc:
+        del profile_doc["_id"]
+    
+    # Convert datetime to string for JSON serialization
+    if "createdAt" in profile_doc:
+        profile_doc["createdAt"] = profile_doc["createdAt"].isoformat()
+    if "updatedAt" in profile_doc:
+        profile_doc["updatedAt"] = profile_doc["updatedAt"].isoformat()
     
     return {"success": True, "profile": profile_doc}
 
