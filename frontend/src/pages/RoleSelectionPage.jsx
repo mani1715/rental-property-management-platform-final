@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Building2, User, ArrowRight } from 'lucide-react';
@@ -7,8 +7,26 @@ const RoleSelectionPage = () => {
   const [selectedRole, setSelectedRole] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const { selectRole, user } = useAuth();
+  const { selectRole, user, isAuthenticated } = useAuth();
   const navigate = useNavigate();
+
+  // Redirect to login if not authenticated
+  useEffect(() => {
+    if (!isAuthenticated) {
+      navigate('/login');
+    }
+  }, [isAuthenticated, navigate]);
+
+  // If user already has a role, redirect to appropriate page
+  useEffect(() => {
+    if (user?.role) {
+      if (user.role === 'OWNER') {
+        navigate('/owner/dashboard');
+      } else if (user.role === 'CUSTOMER') {
+        navigate('/listings');
+      }
+    }
+  }, [user, navigate]);
 
   const handleRoleSelect = async () => {
     if (!selectedRole) {
