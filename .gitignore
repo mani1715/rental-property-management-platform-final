@@ -1,0 +1,291 @@
+# ============================================
+# RentEase Project .gitignore
+# ============================================
+
+# ============ Environment Variables ============
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+*.env
+.env.*
+
+# ============ Node.js / Frontend ============
+# Dependencies
+node_modules/
+frontend/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Production build
+frontend/build/
+frontend/dist/
+build/
+dist/
+
+# Testing
+coverage/
+.nyc_output
+frontend/coverage/
+
+# Cache
+.npm
+.eslintcache
+.stylelintcache
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# ============ Python / Backend ============
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+.ENV
+backend/venv/
+backend/.venv/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / Packaging
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# ============ IDEs & Editors ============
+# VSCode
+.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+.history/
+
+# JetBrains IDEs (PyCharm, WebStorm, IntelliJ)
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+
+# ============ Operating System ============
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ============ Database ============
+# MongoDB
+*.mongo
+*.bson
+
+# SQLite
+*.sqlite
+*.sqlite3
+*.db
+
+# ============ Logs ============
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+/var/log/
+supervisor/*.log
+
+# ============ Misc ============
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+.~*
+
+# Compiled files
+*.com
+*.class
+*.dll
+*.exe
+*.o
+
+# Archives
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# ============ Project Specific ============
+# Test reports
+test_reports/
+test_results*.json
+backend_test.py
+/tmp/
+*.sh
+
+# Memory & Cache
+memory/
+.cache/
+
+# Scripts (if temporary)
+scripts/temp/
+
+# Uploads (if you have user uploads)
+uploads/
+static/uploads/
+
+# Build artifacts
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Secrets & Keys
+*.pem
+*.key
+*.cert
+*.crt
+id_rsa
+id_rsa.pub
+
+# Docker (if you add it later)
+docker-compose.override.yml
+.dockerignore
+
+# Kubernetes (if you add it later)
+*.kubeconfig
+
+# Terraform (if you add it later)
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Package manager locks (optional - uncomment if you want to ignore)
+# package-lock.json
+# yarn.lock
+
+# ============ Emergent Specific ============
+.emergent/
+
+# ============ Keep These ============
+# Force include important config files
+!.gitignore
+!.gitattributes
+!.editorconfig
+!.prettierrc
+!.eslintrc
+!tailwind.config.js
+!postcss.config.js
+!package.json
+!requirements.txt
+!README.md
