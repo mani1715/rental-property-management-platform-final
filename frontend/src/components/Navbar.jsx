@@ -128,6 +128,15 @@ export const Navbar = () => {
                       <p className="text-xs text-muted-foreground mt-0.5">{user?.email}</p>
                       <p className="text-xs text-accent font-medium mt-1.5">{user?.role}</p>
                     </div>
+                    <Link
+                      to="/profile"
+                      className="block px-4 py-2.5 text-sm text-foreground hover:bg-muted transition-colors"
+                      onClick={() => setUserMenuOpen(false)}
+                      data-testid="navbar-profile-link"
+                    >
+                      <User className="h-4 w-4 inline mr-2" />
+                      My Profile
+                    </Link>
                     {isOwner && (
                       <>
                         <Link
