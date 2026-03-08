@@ -1,0 +1,73 @@
+{
+  "passed": [
+    {
+      "test": "API Health Check",
+      "success": true,
+      "message": "API is running and healthy",
+      "timestamp": "2026-03-08T08:14:29.789749"
+    },
+    {
+      "test": "Register Without Role",
+      "success": true,
+      "message": "User registered without role, requiresRoleSelection=True",
+      "timestamp": "2026-03-08T08:14:30.554651"
+    },
+    {
+      "test": "Login Existing User",
+      "success": true,
+      "message": "Login successful, requiresRoleSelection=True for user without role",
+      "timestamp": "2026-03-08T08:14:31.279895"
+    },
+    {
+      "test": "Role Selection (Owner)",
+      "success": true,
+      "message": "Role set to OWNER successfully",
+      "timestamp": "2026-03-08T08:14:31.783743"
+    },
+    {
+      "test": "Role Switching",
+      "success": true,
+      "message": "Successfully switched OWNER->CUSTOMER->OWNER",
+      "timestamp": "2026-03-08T08:14:32.289740"
+    },
+    {
+      "test": "AI Description Generation",
+      "success": true,
+      "message": "AI generated description (1013 chars)",
+      "timestamp": "2026-03-08T08:14:37.668456"
+    },
+    {
+      "test": "Create Listing (Owner Only)",
+      "success": true,
+      "message": "Listing created with ID: 69ad2fee849fb9421191d0b9",
+      "timestamp": "2026-03-08T08:14:38.195711"
+    },
+    {
+      "test": "Create Listing (Customer Forbidden)",
+      "success": true,
+      "message": "Customer correctly forbidden from creating listings",
+      "timestamp": "2026-03-08T08:14:38.929413"
+    },
+    {
+      "test": "Get Listings",
+      "success": true,
+      "message": "Retrieved 1 listings",
+      "timestamp": "2026-03-08T08:14:39.432288"
+    },
+    {
+      "test": "Get Single Listing",
+      "success": true,
+      "message": "Retrieved listing: Test Apartment Listing",
+      "timestamp": "2026-03-08T08:14:39.935390"
+    },
+    {
+      "test": "Reviews API",
+      "success": true,
+      "message": "Review created and retrieved successfully",
+      "timestamp": "2026-03-08T08:14:40.691809"
+    }
+  ],
+  "failed": [],
+  "critical_bugs": [],
+  "flaky_endpoints": []
+}
