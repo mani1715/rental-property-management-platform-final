@@ -121,32 +121,32 @@ const ChatModal = ({ isOpen, onClose, conversation, ownerId, listingId }) => {
 
     setSending(true);
     const messageText = newMessage.trim();
-    const receiverId = currentConversation.participants.find(p => p._id !== user._id)?._id;
 
     try {
       if (socket && connected) {
         // Send via socket
         socket.emit('sendMessage', {
-          conversationId: currentConversation._id,
-          receiverId,
-          messageText
+          conversationId: currentConversation._id || currentConversation.id,
+          content: messageText
         });
       } else {
         // Fallback to HTTP
         const response = await axios.post(
           `${process.env.REACT_APP_BACKEND_URL}/api/messages`,
           {
-            conversationId: currentConversation._id,
-            receiverId,
-            messageText
+            conversationId: currentConversation._id || currentConversation.id,
+            content: messageText
           },
           { headers: { Authorization: `Bearer ${token}` } }
         );
-        setMessages((prev) => [...prev, response.data.message]);
+        if (response.data.success) {
+          setMessages((prev) => [...prev, response.data.message]);
+        }
       }
       setNewMessage('');
     } catch (error) {
       console.error('Error sending message:', error);
+      alert('Failed to send message. Please try again.');
     } finally {
       setSending(false);
     }
