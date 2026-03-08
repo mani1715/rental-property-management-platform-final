@@ -24,10 +24,14 @@ export const WishlistProvider = ({ children }) => {
       setLoading(true);
       const response = await wishlistAPI.getWishlist();
       if (response.success) {
-        setWishlist(response.data);
+        // Backend returns wishlist array, not data
+        setWishlist(response.wishlist || []);
+      } else {
+        setWishlist([]);
       }
     } catch (error) {
       console.error('Error fetching wishlist:', error);
+      setWishlist([]); // Set empty array on error
     } finally {
       setLoading(false);
     }
