@@ -100,15 +100,30 @@ const OwnerProfilePage = () => {
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label htmlFor="contactNumber" className="block text-sm font-medium text-gray-700 mb-2">
-                Contact Number *
+              <label htmlFor="businessName" className="block text-sm font-medium text-gray-700 mb-2">
+                Business Name
+              </label>
+              <input
+                type="text"
+                id="businessName"
+                name="businessName"
+                value={formData.businessName}
+                onChange={handleChange}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                placeholder="e.g., Smith Properties LLC"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
+                Phone Number *
               </label>
               <input
                 type="tel"
-                id="contactNumber"
-                name="contactNumber"
+                id="phone"
+                name="phone"
                 required
-                value={formData.contactNumber}
+                value={formData.phone}
                 onChange={handleChange}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500"
                 placeholder="+1 234 567 8900"
@@ -116,21 +131,36 @@ const OwnerProfilePage = () => {
             </div>
 
             <div>
-              <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-2">
-                Description
+              <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-2">
+                Address
               </label>
-              <textarea
-                id="description"
-                name="description"
-                rows={5}
-                value={formData.description}
+              <input
+                type="text"
+                id="address"
+                name="address"
+                value={formData.address}
                 onChange={handleChange}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-                placeholder="Tell potential tenants about yourself..."
+                placeholder="123 Main St, City, State ZIP"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="bio" className="block text-sm font-medium text-gray-700 mb-2">
+                Bio / About You
+              </label>
+              <textarea
+                id="bio"
+                name="bio"
+                rows={5}
+                value={formData.bio}
+                onChange={handleChange}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                placeholder="Tell potential tenants about yourself and your experience as a property owner..."
                 maxLength={500}
               />
               <p className="mt-1 text-sm text-gray-500">
-                {formData.description.length}/500 characters
+                {formData.bio.length}/500 characters
               </p>
             </div>
 
