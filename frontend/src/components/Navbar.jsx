@@ -51,14 +51,14 @@ export const Navbar = () => {
           </form>
 
           <div className="hidden md:flex items-center space-x-4">
-            <Link to="/listings" data-testid="navbar-listings-link">
-              <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
-                Browse
-              </Button>
-            </Link>
-            
-            {isAuthenticated && (
+            {isAuthenticated && user?.role && (
               <>
+                <Link to="/listings" data-testid="navbar-listings-link">
+                  <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
+                    Browse
+                  </Button>
+                </Link>
+                
                 <Link to="/favorites" data-testid="navbar-favorites-link">
                   <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
                     <Heart className="h-5 w-5 mr-2" />
