@@ -42,6 +42,16 @@ function App() {
                 {/* Role Selection - Requires Auth but No Role */}
                 <Route path="/select-role" element={<RoleSelectionPage />} />
                 
+                {/* User Profile - Requires Login and Role */}
+                <Route
+                  path="/profile"
+                  element={
+                    <ProtectedRoute>
+                      <UserProfilePage />
+                    </ProtectedRoute>
+                  }
+                />
+                
                 {/* Protected Routes - Require Login and Role */}
                 <Route
                   path="/listings"
