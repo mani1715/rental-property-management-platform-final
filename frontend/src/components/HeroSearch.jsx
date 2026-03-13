@@ -32,25 +32,24 @@ export const HeroSearch = () => {
 
   return (
     <div className="w-full max-w-4xl mx-auto" data-testid="hero-search">
-      <Card className="p-6 shadow-xl">
+      <Card className="p-6 shadow-2xl bg-white/95 backdrop-blur-sm border-0">
         <form onSubmit={handleSearch}>
           <div className="flex flex-col md:flex-row gap-4">
             <div className="flex-1 relative">
-              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-[#E07A5F]" />
               <Input
                 type="text"
                 placeholder="Search by location, city, or property name..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 h-12"
+                className="pl-10 h-12 border-[#e5e2de] focus:border-[#E07A5F] focus:ring-[#E07A5F]/20"
                 data-testid="hero-search-input"
               />
             </div>
             <Button
               type="submit"
               size="lg"
-              className="h-12 px-8"
-              style={{ backgroundColor: '#2563EB', color: 'white' }}
+              className="h-12 px-8 bg-gradient-to-r from-[#E07A5F] to-[#D4A574] hover:from-[#d16a50] hover:to-[#c49565] text-white font-semibold shadow-lg hover:shadow-xl transition-all"
               data-testid="hero-search-button"
             >
               <Search className="h-5 w-5 mr-2" />
@@ -60,7 +59,7 @@ export const HeroSearch = () => {
         </form>
 
         <div className="mt-6">
-          <p className="text-sm text-gray-600 mb-3">Quick search by type:</p>
+          <p className="text-sm text-[#64748b] mb-3">Quick search by type:</p>
           <div className="flex flex-wrap gap-3">
             {propertyTypes.map((type) => {
               const Icon = type.icon;
@@ -77,9 +76,9 @@ export const HeroSearch = () => {
                   }}
                   className="flex items-center gap-2 px-4 py-2 rounded-full border-2 transition-all hover:scale-105"
                   style={{
-                    borderColor: selectedType === type.value ? '#2563EB' : '#E5E7EB',
-                    backgroundColor: selectedType === type.value ? '#EFF6FF' : 'white',
-                    color: selectedType === type.value ? '#2563EB' : '#6B7280'
+                    borderColor: selectedType === type.value ? '#E07A5F' : '#e5e2de',
+                    backgroundColor: selectedType === type.value ? '#FEF2F0' : 'white',
+                    color: selectedType === type.value ? '#E07A5F' : '#64748b'
                   }}
                   data-testid={`quick-search-${type.value}`}
                 >

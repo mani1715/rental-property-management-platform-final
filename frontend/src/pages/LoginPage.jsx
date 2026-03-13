@@ -45,28 +45,33 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
         <div>
-          <h2 className="mt-6 text-center text-3xl font-bold text-foreground">
-            Sign in to your account
+          <div className="flex justify-center items-center space-x-2 mb-4">
+            <Home className="h-10 w-10 text-[#E07A5F]" />
+            <span className="text-3xl font-bold text-[#1a2744]">RENTEASE</span>
+          </div>
+          <h2 className="mt-6 text-center text-3xl font-bold text-[#1a2744]">
+            Welcome Back
           </h2>
-          <p className="mt-3 text-center text-sm text-muted-foreground">
+          <p className="mt-3 text-center text-sm text-[#64748b]">
             Or{' '}
-            <Link to="/register" className="font-semibold text-secondary hover:text-secondary/80 transition-colors">
+            <Link to="/register" className="font-semibold text-[#E07A5F] hover:text-[#d16a50] transition-colors">
               create a new account
             </Link>
           </p>
         </div>
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+        <div className="bg-white rounded-2xl shadow-xl p-8">
+        <form className="space-y-6" onSubmit={handleSubmit}>
           {error && (
-            <div className="rounded-xl bg-destructive/10 border border-destructive/20 p-4">
-              <p className="text-sm text-destructive font-medium">{error}</p>
+            <div className="rounded-xl bg-red-50 border border-red-200 p-4">
+              <p className="text-sm text-red-600 font-medium">{error}</p>
             </div>
           )}
           <div className="space-y-4">
             <div>
-              <label htmlFor="email" className="block text-sm font-semibold text-foreground mb-2">
+              <label htmlFor="email" className="block text-sm font-semibold text-[#1a2744] mb-2">
                 Email address
               </label>
               <input
@@ -75,14 +80,14 @@ const LoginPage = () => {
                 type="email"
                 autoComplete="email"
                 required
-                className="appearance-none relative block w-full px-4 py-3 border border-input bg-card placeholder-muted-foreground text-foreground rounded-xl focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-all shadow-soft text-sm"
+                className="appearance-none relative block w-full px-4 py-3 border border-[#e5e2de] bg-white placeholder-[#94a3b8] text-[#1a2744] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#E07A5F]/20 focus:border-[#E07A5F] transition-all text-sm"
                 placeholder="Enter your email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
             </div>
             <div>
-              <label htmlFor="password" className="block text-sm font-semibold text-foreground mb-2">
+              <label htmlFor="password" className="block text-sm font-semibold text-[#1a2744] mb-2">
                 Password
               </label>
               <input
@@ -91,7 +96,7 @@ const LoginPage = () => {
                 type="password"
                 autoComplete="current-password"
                 required
-                className="appearance-none relative block w-full px-4 py-3 border border-input bg-card placeholder-muted-foreground text-foreground rounded-xl focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-all shadow-soft text-sm"
+                className="appearance-none relative block w-full px-4 py-3 border border-[#e5e2de] bg-white placeholder-[#94a3b8] text-[#1a2744] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#E07A5F]/20 focus:border-[#E07A5F] transition-all text-sm"
                 placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -103,12 +108,13 @@ const LoginPage = () => {
             <button
               type="submit"
               disabled={loading}
-              className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-semibold rounded-xl text-white bg-secondary hover:bg-secondary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-secondary disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-soft hover:shadow-soft-md"
+              className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-semibold rounded-xl text-white bg-gradient-to-r from-[#E07A5F] to-[#D4A574] hover:from-[#d16a50] hover:to-[#c49565] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#E07A5F] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl"
             >
               {loading ? 'Signing in...' : 'Sign in'}
             </button>
           </div>
         </form>
+        </div>
       </div>
     </div>
   );
