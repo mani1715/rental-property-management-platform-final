@@ -18,49 +18,49 @@ code {
 
 @layer base {
     :root {
-        /* Background - Warm off-white */
-        --background: 30 15% 97%;
+        /* Background - Warm cream/off-white */
+        --background: 40 33% 98%;
         
-        /* Text - Dark slate primary */
-        --foreground: 215 20% 20%;
+        /* Text - Rich charcoal */
+        --foreground: 220 20% 18%;
         
-        /* Cards - Clean white */
-        --card: 0 0% 100%;
-        --card-foreground: 215 20% 20%;
+        /* Cards - Pure white with warmth */
+        --card: 40 20% 99%;
+        --card-foreground: 220 20% 18%;
         
         /* Popover */
-        --popover: 0 0% 100%;
-        --popover-foreground: 215 20% 20%;
+        --popover: 40 20% 99%;
+        --popover-foreground: 220 20% 18%;
         
-        /* Primary - Deep slate/charcoal blue */
-        --primary: 215 25% 27%;
-        --primary-foreground: 0 0% 98%;
+        /* Primary - Deep Navy/Slate */
+        --primary: 222 47% 20%;
+        --primary-foreground: 40 33% 98%;
         
-        /* Secondary - Muted indigo/royal blue */
-        --secondary: 230 45% 55%;
-        --secondary-foreground: 0 0% 98%;
+        /* Secondary - Warm Coral/Terracotta */
+        --secondary: 14 63% 58%;
+        --secondary-foreground: 40 33% 98%;
         
         /* Muted backgrounds */
-        --muted: 220 15% 95%;
-        --muted-foreground: 215 15% 50%;
+        --muted: 40 20% 94%;
+        --muted-foreground: 220 15% 45%;
         
-        /* Accent - Soft teal/emerald */
-        --accent: 168 65% 50%;
-        --accent-foreground: 0 0% 98%;
+        /* Accent - Soft Gold/Amber */
+        --accent: 30 50% 55%;
+        --accent-foreground: 40 33% 98%;
         
         /* Destructive */
-        --destructive: 0 70% 55%;
-        --destructive-foreground: 0 0% 98%;
+        --destructive: 0 72% 51%;
+        --destructive-foreground: 40 33% 98%;
         
-        /* Borders */
-        --border: 220 15% 88%;
-        --input: 220 15% 88%;
+        /* Borders - Warm subtle */
+        --border: 30 20% 88%;
+        --input: 30 20% 88%;
         
-        /* Ring/Focus */
-        --ring: 230 45% 55%;
+        /* Ring/Focus - Coral accent */
+        --ring: 14 63% 58%;
         
-        /* Radius - Rounded corners (12-16px) */
-        --radius: 0.875rem;
+        /* Radius - Smooth rounded corners */
+        --radius: 0.75rem;
     }
 }
 

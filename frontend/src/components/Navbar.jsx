@@ -22,12 +22,12 @@ export const Navbar = () => {
   };
 
   return (
-    <nav className="bg-primary border-b border-primary/10 sticky top-0 z-50 shadow-soft">
+    <nav className="bg-gradient-to-r from-[#1a2744] to-[#243b5e] border-b border-white/5 sticky top-0 z-50 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <Link to="/" className="flex items-center space-x-2 group" data-testid="navbar-logo">
-            <Home className="h-8 w-8 text-accent transition-transform group-hover:scale-110" />
-            <span className="text-xl font-bold text-white">RENTEASE</span>
+            <Home className="h-8 w-8 text-[#D4A574] transition-transform group-hover:scale-110" />
+            <span className="text-xl font-bold text-white tracking-tight">RENTEASE</span>
           </Link>
 
           <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-md mx-8">
@@ -91,7 +91,7 @@ export const Navbar = () => {
                   </Button>
                 </Link>
                 <Link to="/owner/add-listing" data-testid="navbar-add-listing-link">
-                  <Button className="bg-accent hover:bg-accent/90 text-white font-semibold rounded-xl shadow-soft">
+                  <Button className="bg-gradient-to-r from-[#E07A5F] to-[#D4A574] hover:from-[#d16a50] hover:to-[#c49565] text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all">
                     List Property
                   </Button>
                 </Link>
@@ -106,7 +106,7 @@ export const Navbar = () => {
                   </Button>
                 </Link>
                 <Link to="/register">
-                  <Button className="bg-secondary hover:bg-secondary/90 text-white font-semibold rounded-xl shadow-soft">
+                  <Button className="bg-gradient-to-r from-[#E07A5F] to-[#c96b52] hover:from-[#d16a50] hover:to-[#b85e46] text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all">
                     Sign Up
                   </Button>
                 </Link>
@@ -237,7 +237,7 @@ export const Navbar = () => {
                   </Button>
                 </Link>
                 <Link to="/owner/add-listing" onClick={() => setMobileMenuOpen(false)} className="block">
-                  <Button className="w-full bg-accent hover:bg-accent/90 text-white font-semibold rounded-xl" data-testid="navbar-mobile-add-listing-link">
+                  <Button className="w-full bg-gradient-to-r from-[#E07A5F] to-[#D4A574] hover:from-[#d16a50] hover:to-[#c49565] text-white font-semibold rounded-xl" data-testid="navbar-mobile-add-listing-link">
                     List Property
                   </Button>
                 </Link>
@@ -251,7 +251,7 @@ export const Navbar = () => {
                   </Button>
                 </Link>
                 <Link to="/register" onClick={() => setMobileMenuOpen(false)} className="block">
-                  <Button className="w-full bg-secondary hover:bg-secondary/90 text-white font-semibold rounded-xl">
+                  <Button className="w-full bg-gradient-to-r from-[#E07A5F] to-[#c96b52] hover:from-[#d16a50] hover:to-[#b85e46] text-white font-semibold rounded-xl">
                     Sign Up
                   </Button>
                 </Link>
