@@ -743,30 +743,31 @@ async def remove_from_wishlist(listing_id: str, current_user: dict = Depends(get
 @app.post("/api/ai/generate-description")
 async def generate_description(request: AIDescriptionRequest, current_user: dict = Depends(get_current_user)):
     try:
-        from emergentintegrations.llm.chat import LlmChat, UserMessage
+        import google.generativeai as genai
         
-        api_key = os.environ.get("EMERGENT_LLM_KEY")
-        if not api_key:
-            raise HTTPException(status_code=500, detail="AI service not configured")
+        # Get Gemini API key from environment variable
+        gemini_api_key = os.environ.get("GEMINI_API_KEY")
+        if not gemini_api_key:
+            raise HTTPException(status_code=500, detail="AI service not configured. Please add GEMINI_API_KEY to .env file.")
         
-        chat = LlmChat(
-            api_key=api_key,
-            session_id=f"property-desc-{uuid.uuid4()}",
-            system_message="You are a professional real estate copywriter. Write compelling, attractive property descriptions that highlight key features and appeal to potential renters. Keep descriptions around 150 words."
-        )
-        chat.with_model("openai", "gpt-4o")
+        # Configure Gemini
+        genai.configure(api_key=gemini_api_key)
+        model = genai.GenerativeModel('gemini-1.5-flash')
         
-        prompt = f"""Write an attractive property description for:
-Title: {request.title}
-Type: {request.type}
-Location: {request.location}
-Price: {request.price}
-Facilities: {request.facilities}"""
+        prompt = f"""You are a professional real estate copywriter. Write a compelling, attractive property description that highlights key features and appeals to potential renters. Keep the description around 150 words.
+
+Property Details:
+- Title: {request.title}
+- Type: {request.type}
+- Location: {request.location}
+- Price: {request.price}
+- Facilities: {request.facilities}
+
+Write an engaging property description:"""
         
-        user_message = UserMessage(text=prompt)
-        response = await chat.send_message(user_message)
+        response = model.generate_content(prompt)
         
-        return {"success": True, "description": response}
+        return {"success": True, "description": response.text}
     except Exception as e:
         print(f"AI generation error: {e}")
         raise HTTPException(status_code=500, detail=f"Failed to generate description: {str(e)}")
