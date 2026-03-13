@@ -32,19 +32,19 @@ export const ListingCard = ({ listing }) => {
   const getTypeColor = () => {
     switch (listing.type) {
       case 'room':
-        return 'hsl(230, 45%, 55%)';
+        return '#E07A5F';
       case 'house':
-        return 'hsl(168, 65%, 50%)';
+        return '#1a2744';
       case 'lodge':
-        return 'hsl(215, 25%, 27%)';
+        return '#D4A574';
       case 'apartment':
-        return 'hsl(230, 45%, 55%)';
+        return '#E07A5F';
       case 'villa':
-        return 'hsl(168, 65%, 50%)';
+        return '#1a2744';
       case 'cottage':
-        return 'hsl(215, 25%, 27%)';
+        return '#D4A574';
       default:
-        return 'hsl(230, 45%, 55%)';
+        return '#E07A5F';
     }
   };
 
@@ -83,16 +83,16 @@ export const ListingCard = ({ listing }) => {
         </div>
 
         <CardContent className="p-5">
-          <h3 className="font-semibold text-lg mb-2 text-foreground group-hover:text-secondary transition-colors" data-testid={`listing-title-${listing._id || listing.id}`}>
+          <h3 className="font-semibold text-lg mb-2 text-[#1a2744] group-hover:text-[#E07A5F] transition-colors" data-testid={`listing-title-${listing._id || listing.id}`}>
             {listing.title}
           </h3>
 
-          <div className="flex items-center text-sm text-muted-foreground mb-3">
-            <MapPin className="h-4 w-4 mr-1.5 text-accent" />
+          <div className="flex items-center text-sm text-[#64748b] mb-3">
+            <MapPin className="h-4 w-4 mr-1.5 text-[#E07A5F]" />
             <span data-testid={`listing-location-${listing._id || listing.id}`}>{propertyLocation}</span>
           </div>
 
-          <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
+          <div className="flex items-center gap-4 text-sm text-[#64748b] mb-4">
             <div className="flex items-center">
               <Bed className="h-4 w-4 mr-1.5" />
               <span>{listing.bedrooms || 1} bed</span>
@@ -107,13 +107,13 @@ export const ListingCard = ({ listing }) => {
             </div>
           </div>
 
-          <div className="flex items-center justify-between pt-4 border-t border-border">
-            <span className="text-2xl font-bold text-secondary" data-testid={`listing-price-${listing._id || listing.id}`}>
+          <div className="flex items-center justify-between pt-4 border-t border-[#e5e2de]">
+            <span className="text-2xl font-bold text-[#E07A5F]" data-testid={`listing-price-${listing._id || listing.id}`}>
               {formatPrice()}
             </span>
             <Button
               size="sm"
-              className="bg-accent hover:bg-accent/90 text-white font-semibold"
+              className="bg-gradient-to-r from-[#1a2744] to-[#243b5e] hover:from-[#243b5e] hover:to-[#2d4a6d] text-white font-semibold"
               onClick={(e) => e.preventDefault()}
               data-testid={`view-details-button-${listing._id || listing.id}`}
             >
