@@ -51,40 +51,40 @@ const RegisterPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full">
         {/* Header */}
         <div className="text-center mb-10">
           <div className="flex justify-center items-center space-x-2 mb-4">
-            <Home className="h-10 w-10 text-blue-600" />
-            <span className="text-3xl font-bold text-gray-900">RENTEASE</span>
+            <Home className="h-10 w-10 text-[#E07A5F]" />
+            <span className="text-3xl font-bold text-[#1a2744]">RENTEASE</span>
           </div>
-          <h2 className="text-4xl font-extrabold text-gray-900 mb-2">
+          <h2 className="text-4xl font-extrabold text-[#1a2744] mb-2">
             Create Your Account
           </h2>
-          <p className="text-lg text-gray-600">
+          <p className="text-lg text-[#64748b]">
             Join us to find your perfect rental space or list your property
           </p>
-          <p className="mt-2 text-sm text-gray-600">
+          <p className="mt-2 text-sm text-[#64748b]">
             Already have an account?{' '}
-            <Link to="/login" className="font-medium text-blue-600 hover:text-blue-500">
+            <Link to="/login" className="font-medium text-[#E07A5F] hover:text-[#d16a50] transition-colors">
               Sign in here
             </Link>
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-2xl p-8">
+        <div className="bg-white rounded-2xl shadow-xl p-8">
           <form onSubmit={handleSubmit} className="space-y-6" data-testid="register-form">
             {error && (
               <div className="rounded-lg bg-red-50 border border-red-200 p-4">
-                <p className="text-sm text-red-800 font-medium" data-testid="register-error">{error}</p>
+                <p className="text-sm text-red-600 font-medium" data-testid="register-error">{error}</p>
               </div>
             )}
 
             {/* Personal Information */}
             <div>
-              <label htmlFor="name" className="block text-sm font-semibold text-gray-900 mb-2">
-                Full Name <span className="text-red-500">*</span>
+              <label htmlFor="name" className="block text-sm font-semibold text-[#1a2744] mb-2">
+                Full Name <span className="text-[#E07A5F]">*</span>
               </label>
               <input
                 id="name"
@@ -92,7 +92,7 @@ const RegisterPage = () => {
                 type="text"
                 required
                 data-testid="register-name-input"
-                className="w-full px-4 py-3 border border-gray-300 placeholder-gray-400 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                className="w-full px-4 py-3 border border-[#e5e2de] placeholder-[#94a3b8] text-[#1a2744] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#E07A5F]/20 focus:border-[#E07A5F] transition-all"
                 placeholder="Enter your full name"
                 value={formData.name}
                 onChange={handleChange}
@@ -100,8 +100,8 @@ const RegisterPage = () => {
             </div>
             
             <div>
-              <label htmlFor="email" className="block text-sm font-semibold text-gray-900 mb-2">
-                Email Address <span className="text-red-500">*</span>
+              <label htmlFor="email" className="block text-sm font-semibold text-[#1a2744] mb-2">
+                Email Address <span className="text-[#E07A5F]">*</span>
               </label>
               <input
                 id="email"
@@ -110,7 +110,7 @@ const RegisterPage = () => {
                 autoComplete="email"
                 required
                 data-testid="register-email-input"
-                className="w-full px-4 py-3 border border-gray-300 placeholder-gray-400 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                className="w-full px-4 py-3 border border-[#e5e2de] placeholder-[#94a3b8] text-[#1a2744] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#E07A5F]/20 focus:border-[#E07A5F] transition-all"
                 placeholder="you@example.com"
                 value={formData.email}
                 onChange={handleChange}
@@ -119,8 +119,8 @@ const RegisterPage = () => {
 
             {/* Password Fields */}
             <div>
-              <label htmlFor="password" className="block text-sm font-semibold text-gray-900 mb-2">
-                Password <span className="text-red-500">*</span>
+              <label htmlFor="password" className="block text-sm font-semibold text-[#1a2744] mb-2">
+                Password <span className="text-[#E07A5F]">*</span>
               </label>
               <input
                 id="password"
@@ -129,7 +129,7 @@ const RegisterPage = () => {
                 autoComplete="new-password"
                 required
                 data-testid="register-password-input"
-                className="w-full px-4 py-3 border border-gray-300 placeholder-gray-400 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                className="w-full px-4 py-3 border border-[#e5e2de] placeholder-[#94a3b8] text-[#1a2744] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#E07A5F]/20 focus:border-[#E07A5F] transition-all"
                 placeholder="At least 6 characters"
                 value={formData.password}
                 onChange={handleChange}
@@ -137,8 +137,8 @@ const RegisterPage = () => {
             </div>
             
             <div>
-              <label htmlFor="confirmPassword" className="block text-sm font-semibold text-gray-900 mb-2">
-                Confirm Password <span className="text-red-500">*</span>
+              <label htmlFor="confirmPassword" className="block text-sm font-semibold text-[#1a2744] mb-2">
+                Confirm Password <span className="text-[#E07A5F]">*</span>
               </label>
               <input
                 id="confirmPassword"
@@ -147,7 +147,7 @@ const RegisterPage = () => {
                 autoComplete="new-password"
                 required
                 data-testid="register-confirm-password-input"
-                className="w-full px-4 py-3 border border-gray-300 placeholder-gray-400 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                className="w-full px-4 py-3 border border-[#e5e2de] placeholder-[#94a3b8] text-[#1a2744] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#E07A5F]/20 focus:border-[#E07A5F] transition-all"
                 placeholder="Re-enter password"
                 value={formData.confirmPassword}
                 onChange={handleChange}
@@ -155,8 +155,8 @@ const RegisterPage = () => {
             </div>
 
             {/* Info Note */}
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <p className="text-sm text-blue-800">
+            <div className="bg-gradient-to-r from-[#E07A5F]/10 to-[#D4A574]/10 border border-[#E07A5F]/20 rounded-xl p-4">
+              <p className="text-sm text-[#1a2744]">
                 After signup, you'll be able to choose whether you want to be a <strong>Property Owner</strong> or a <strong>Customer</strong>.
               </p>
             </div>
@@ -167,7 +167,7 @@ const RegisterPage = () => {
                 type="submit"
                 disabled={loading}
                 data-testid="register-submit-btn"
-                className="w-full flex justify-center items-center py-4 px-6 border border-transparent text-base font-semibold rounded-lg text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-lg hover:shadow-xl"
+                className="w-full flex justify-center items-center py-4 px-6 border border-transparent text-base font-semibold rounded-xl text-white bg-gradient-to-r from-[#E07A5F] to-[#D4A574] hover:from-[#d16a50] hover:to-[#c49565] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#E07A5F] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-lg hover:shadow-xl"
               >
                 {loading ? (
                   <>
@@ -186,7 +186,7 @@ const RegisterPage = () => {
         </div>
 
         {/* Footer Note */}
-        <p className="mt-8 text-center text-sm text-gray-500">
+        <p className="mt-8 text-center text-sm text-[#94a3b8]">
           By signing up, you agree to our Terms of Service and Privacy Policy
         </p>
       </div>
