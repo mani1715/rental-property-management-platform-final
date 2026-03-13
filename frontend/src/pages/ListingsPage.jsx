@@ -82,21 +82,21 @@ export default function ListingsPage() {
   };
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#F9FAFB' }}>
+    <div className="min-h-screen bg-[#FAF8F5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-3xl font-bold" style={{ color: '#1F2937' }} data-testid="listings-page-title">
+            <h1 className="text-3xl font-bold text-[#1a2744]" data-testid="listings-page-title">
               Available Properties
             </h1>
-            <p className="text-gray-600 mt-2" data-testid="listings-count">
+            <p className="text-[#64748b] mt-2" data-testid="listings-count">
               {filteredListings.length} {filteredListings.length === 1 ? 'property' : 'properties'} found
             </p>
           </div>
           
           <Button
             variant="outline"
-            className="lg:hidden"
+            className="lg:hidden border-[#e5e2de] text-[#1a2744]"
             onClick={() => setShowMobileFilters(!showMobileFilters)}
             data-testid="mobile-filters-toggle"
           >
@@ -119,11 +119,10 @@ export default function ListingsPage() {
               <SkeletonList count={9} />
             ) : filteredListings.length === 0 ? (
               <div className="text-center py-12" data-testid="no-listings-message">
-                <p className="text-xl text-gray-600">No properties match your filters.</p>
+                <p className="text-xl text-[#64748b]">No properties match your filters.</p>
                 <Button
                   onClick={handleResetFilters}
-                  className="mt-4"
-                  style={{ backgroundColor: '#2563EB', color: 'white' }}
+                  className="mt-4 bg-gradient-to-r from-[#E07A5F] to-[#D4A574] hover:from-[#d16a50] hover:to-[#c49565] text-white"
                 >
                   Reset Filters
                 </Button>
